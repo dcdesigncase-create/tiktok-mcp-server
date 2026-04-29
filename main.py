@@ -4,4 +4,4 @@ app = FastAPI()
 
 @app.get("/")
 def root():
-    return {"ok": True, "message": "Server is running"} 
+    return {"ok": True, "message": "Server is running"}
