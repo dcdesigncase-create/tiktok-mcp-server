@@ -1,7 +1,9 @@
-from fastapi import FastAPI
+from mcp.server.fastmcp import FastMCP
 
-app = FastAPI()
+mcp = FastMCP("TikTok MCP Server")
 
-@app.get("/")
-def root():
-    return {"ok": True, "message": "Server is running"}
+@mcp.tool()
+def hello(name: str) -> str:
+    return f"Hello {name}, your MCP server is working."
+
+app = mcp.streamable_http_app()
